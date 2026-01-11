@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechZone</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">TechZone</a>
+
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="#sales">Sales</a></li>
+      <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+      <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#cartModal">
+      Cart (<span id="cartCount">0</span>)
+    </button>
+
+    <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#authModal" id="authBtn">
+      Sign in
+    </button>
+  </div>
+</nav>
+
+
+<div class="container mt-5 pt-4">
+  <img src="https://cdn.vietnamisawesome.com/wp-content/uploads/2023/08/sony-store-hcm-2-1024x768.jpeg" class="img-fluid w-100">
+</div>
+
+
+<div class="container mt-5" id="sales">
+  <h3 class="mb-4">Sales Deals</h3>
+  <div class="row" id="SalesList"></div>
+</div>
+
+
+<div class="container mt-5" id="products">
+  <h3 class="mb-4">Products</h3>
+  <div class="row" id="productList"></div>
+</div>
+
+<div class="container mt-5" id="contact">
+  <h3 class="mb-4">Contact Us</h3>
+
+  <div class="row">
+    <div class="col-md-6">
+      <p><b>TechZone Customer Support</b></p>
+      <p>Address: 123 Nguyen Van Linh Street, District 7, Ho Chi Minh City</p>
+      <p>Phone: +84 901 234 567</p>
+      <p>Email: support@techzone.vn</p>
+      <p>Working Hours: Mon – Sat | 8:30 AM – 9:00 PM</p>
+    </div>
+
+    <div class="col-md-6">
+      <input class="form-control mb-2" placeholder="Your name">
+      <input class="form-control mb-2" placeholder="Your email">
+      <textarea class="form-control mb-2" rows="3" placeholder="Your message"></textarea>
+      <button class="btn btn-primary">Send Message</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="cartModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cartBody"></tbody>
+        </table>
+
+        <div class="text-end">
+          Total Price: <b id="totalPrice">0đ</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="authModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content p-4">
+      <h5>Sign up / Log in</h5>
+      <input id="email" class="form-control my-2" placeholder="Email">
+      <input id="password" type="password" class="form-control my-2" placeholder="Password">
+      <button class="btn btn-primary w-100" onclick="register()">Sign up</button>
+      <button class="btn btn-success w-100 mt-2" onclick="login()">Log in</button>
+      <p class="mt-2" id="authMsg"></p>
+    </div>
+  </div>
+</div>
+
+
+<footer class="bg-dark text-light mt-5 pt-5 pb-3">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-4 mb-3">
+        <h5>TechZone</h5>
+        <p>
+          TechZone is a professional technology store specializing in laptops,
+          gaming accessories, and premium electronics across Vietnam.
+        </p>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <h5>Contact</h5>
+        <p>+84 901 234 567</p>
+        <p>support@techzone.vn</p>
+        <p>District 7, Ho Chi Minh City</p>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <h5>Customer Policy</h5>
+        <ul class="list-unstyled">
+          <li>Warranty Policy</li>
+          <li>Return & Refund</li>
+          <li>Privacy Policy</li>
+          <li>Terms & Conditions</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary">
+    <div class="text-center">
+      © 2025 TechZone Vietnam. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
